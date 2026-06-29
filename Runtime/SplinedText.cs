@@ -2,8 +2,8 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.Splines;
 
-public class SplinedText : MonoBehaviour
-{
+[RequireComponent(typeof(SplineContainer))]
+public class SplinedText : MonoBehaviour {
     Spline spline;
 
     TextMeshPro textObject;
@@ -16,13 +16,12 @@ public class SplinedText : MonoBehaviour
     [SerializeField, Tooltip("Reverses the text direction - (ltr -> rtl)")] bool reverseTextDirection = false;
     [SerializeField, Tooltip("Changes characters rotation based on splines tangent and normal vectors")] bool rotateCharactersAlongSpline = false;
 
-    [SerializeField] [Range (0, 360)] float xRot = 0f;
-    [SerializeField] [Range (0, 360)] float yRot = 0f;
-    [SerializeField] [Range (0, 360)] float zRot = 0f;
+    [SerializeField][Range(0, 360)] float xRot = 0f;
+    [SerializeField][Range(0, 360)] float yRot = 0f;
+    [SerializeField][Range(0, 360)] float zRot = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+    void Start() {
         Bake();
     }
 
@@ -49,7 +48,7 @@ public class SplinedText : MonoBehaviour
     }
 
     void UpdateTextData() {
-        if (textComp == null) { return; }
+        if (textComp == null || spline == null) { return; }
 
         //Get latest text information
         textComp.ForceMeshUpdate();
@@ -93,7 +92,7 @@ public class SplinedText : MonoBehaviour
             //Rotate characters to stay on same side of the spline - might also fail
             if (Vector3.Angle(_pos, Vector3.up) > 90) { _insideRot = 180; }
             else { _insideRot = 0; }
-                        
+
             if (rotateCharactersAlongSpline) {
                 _characterRot = Quaternion.LookRotation(_up - _tan);
                 _characterRot *= Quaternion.Euler(_insideRot, 90, 0);
