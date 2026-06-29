@@ -75,7 +75,7 @@ public class SplinedText : MonoBehaviour {
 
             //Gets vertices into array and finds its mid-baseline point
             var _verts = textInfo.meshInfo[_charInfo.materialReferenceIndex].vertices;
-            var _charMidBaseline = (_verts[_charInfo.vertexIndex] + _verts[_charInfo.vertexIndex + 3]) / 2f;
+            Vector3 _charMidBaseline = new Vector3((_verts[_charInfo.vertexIndex].x + _verts[_charInfo.vertexIndex + 3].x) / 2f, _charInfo.baseLine, 0f);
 
             //Spline position, tangent and normal at current characters distance along spline
             var _pos = SplineUtility.EvaluatePosition(spline, _characterSpacing);
