@@ -1,0 +1,14 @@
+{
+	"name": "com.ethanhuntimposter.splinetext",
+	"displayName":"Spline Text",
+	"version": "1.0.0",
+	"unity": "6000.4",
+	"unityRelease": "0f1",
+	"description": "Combines Splines with TextMeshPro",
+	"dependencies": {
+		"com.unity.splines": "2.8.4"
+ 	},
+	"author": {
+		"name": "Ethan Hunt"
+	}
+}

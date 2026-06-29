@@ -1,2 +1,4 @@
-# SplineText
-Allow text mesh pro to follow spline
+# Spline Text
+
+Allows text mesh pro to follow splines by position and rotation
+
